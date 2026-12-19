@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+.venv/
+.pytest_cache/
+
+# Secrets
+.env
+backend/.env
+
+# Local user data & generated media
+backend/data/stylesync.db
+backend/data/*.db
+backend/data/uploads/*
+backend/data/outputs/*
+!backend/data/uploads/.gitkeep
+!backend/data/outputs/.gitkeep
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
+# Secrets (variants; keep the example)
+.env.*
+!.env.example
+backend/data/*.db-journal
+backend/data/*.db-wal
+backend/data/*.db-shm
+
+# Local agent tooling & personal settings
+.claude/
+.impeccable/
+frontend/.impeccable/
+
+# Logs / editors
+*.log
+npm-debug.log*
+.vscode/
+.idea/
+
+# Office temp files
+~$*.docx
+
+# Demo video (hosted on YouTube)
+demo/*.mp4
+
+# Course disclosure (submitted with the PDF report)
+docs/ai-disclosure.md

@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* 結果舞台寬度：依視窗高度換算 3:4 圖片可完整顯示的寬度，試衣間與造型工作室的右欄共用 */
+:root {
+  --stage-w: clamp(22rem, calc((100svh - 15rem) * 0.75), 40rem);
+}
+
+@theme {
+  --font-serif-editorial: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+  --font-sans-ui: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-ivory: #F7F5F0;
+  --color-stone-warm: #EDEAE3;
+  --color-charcoal: #171717;
+  --color-ash: #6B6760;
+  --color-terracotta: #9E4F38;
+  --color-hairline: #DCD7CE;
+}
+
+body {
+  font-family: var(--font-sans-ui);
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+}
+
+::selection {
+  background: var(--color-charcoal);
+  color: var(--color-ivory);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--color-charcoal);
+  outline-offset: 2px;
+}
+
+input,
+textarea {
+  caret-color: var(--color-terracotta);
+}
+
+* {
+  scrollbar-color: var(--color-hairline) transparent;
+}
+
+/* Cormorant 預設為舊式數字，V1／V3、分數與編號改用等高數字避免像下標 */
+.font-editorial {
+  font-family: var(--font-serif-editorial);
+  font-variant-numeric: lining-nums;
+}
+
+/* 品牌字標：全大寫 Cormorant，寬字距，右側補回尾端字距保持光學置中 */
+.wordmark {
+  font-family: var(--font-serif-editorial);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  margin-right: -0.28em;
+  line-height: 1;
+}
+
+/* 欄位標籤：中文不加字距；僅英文大寫段落略放寬 */
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--color-ash);
+}
+
+.caption-latin {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.scanline {
+  animation: scanline 2.4s linear infinite;
+}
+
+/* 結果圖由上往下揭開；分析卡片依序浮現；切換頁籤時淡入（元素從 display:none 顯示時動畫會重播） */
+@keyframes wipe-down {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.reveal-wipe { animation: wipe-down 0.9s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.reveal-stagger > * { animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.reveal-stagger > :nth-child(2) { animation-delay: 80ms; }
+.reveal-stagger > :nth-child(3) { animation-delay: 160ms; }
+.reveal-stagger > :nth-child(4) { animation-delay: 240ms; }
+.reveal-stagger > :nth-child(5) { animation-delay: 320ms; }
+.reveal-stagger > :nth-child(n + 6) { animation-delay: 400ms; }
+.tab-fade { animation: fade-in 0.35s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scanline, .reveal-wipe, .reveal-stagger > *, .tab-fade { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
