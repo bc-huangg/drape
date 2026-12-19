@@ -2,6 +2,8 @@
 
 > Virtual Fitting Studio｜先試穿，再決定。  
 > 國立暨南國際大學 1151《生成式AI：文字與圖像生成的原理與實務》期末專案
+>
+> Demo 影片：https://youtu.be/ZUz6ev5_oPI
 
 ## 系統架構
 
@@ -60,4 +62,4 @@ cd backend
 - `frontend/`：Vite + React + TypeScript + Tailwind 實作之 DRAPE Fashion Editorial 五大工作區介面與型別化 `src/lib/api.ts`。
 - `lovable.md`：交由 Claude Code 實作 Fashion Editorial 前端之完整規格。
 - `docs/`：期末報告草稿（`report-draft.md`）、3 分鐘 Demo 腳本（`demo-script.md`）（AI 使用揭露紀錄併入期末報告 PDF 繳交）；報告引用的實驗圖放在 `docs/images/`。
-- `demo/DRAPE_promo.mp4`：產品介紹影片。
+- `demo/`：產品介紹影片存放處（影片檔不進版控，請看上方 YouTube 連結）。

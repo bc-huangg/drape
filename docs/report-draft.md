@@ -1,7 +1,7 @@
 # DRAPE｜基於生成式 AI 的虛擬試穿與個人化穿搭推薦系統
 
-> **Demo 介紹影片（3 分鐘內 YouTube 連結，置於報告首頁）**：`[上傳 demo/DRAPE_promo.mp4 後填入 YouTube 連結]`  
-> **專案原始碼／展示連結**：`[推上 GitHub 後填入 Repo 連結]`  
+> **Demo 介紹影片（3 分鐘內 YouTube 連結，置於報告首頁）**：https://youtu.be/ZUz6ev5_oPI  
+> **專案原始碼／展示連結**：https://github.com/bc-huangg/drape  
 > **課程**：1151-T05006 生成式AI：文字與圖像生成的原理與實務  
 > **學生**：黃邦宸
 
