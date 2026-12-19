@@ -51,3 +51,8 @@ demo/*.mp4
 
 # Course disclosure (submitted with the PDF report)
 docs/ai-disclosure.md
+
+# Report exports (include the private disclosure appendix)
+docs/*.docx
+docs/*.pdf
+docs/*.html
