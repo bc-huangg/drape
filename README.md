@@ -9,7 +9,7 @@
 
 ## 核心功能
 
-- 虛擬試穿：支援拖曳與剪貼簿貼圖，提供 V1 至 V3 提示詞版本與 Before/After 滑桿對照。
+- 虛擬試穿：支援拖曳與剪貼簿貼圖，提供 V1 至 V3 Prompt 版本與 Before/After 滑桿對照。
 - 風格改造：內建 8 種預設風格與自然語言微調，由 `seedream-5-0-flash` 生成。
 - 穿搭分析：透過 `gemini-4-hydrogen` 與 JSON Schema 輸出結構化建議，並以 Pydantic 驗證。
 - 穿搭對決：同時比較 2 至 3 套穿搭與指定場合，產生評分、推薦理由與主觀提醒。
@@ -25,7 +25,7 @@
 
 ## 目錄索引
 
-- `backend/`：FastAPI 後端、多供應商模型介面、提示詞模板與 SQLite 儲存。
+- `backend/`：FastAPI 後端、多供應商模型介面、Prompt 模板與 SQLite 儲存。
 - `frontend/`：Vite、React、TypeScript 與 Tailwind 前端介面。
 - `docs/report-draft.md`：期末報告摘要、實驗數據與 Prompt 對照說明。
 - `docs/images/`：報告引用之風衣實驗與風格改造實測圖片。
